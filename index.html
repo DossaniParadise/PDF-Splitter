@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PDF Splitter</title>
-  <meta name="description" content="Split scanned PDFs into one file per page, named after the person on each page.">
+  <meta name="description" content="Split PDFs into one file per page and download them as a ZIP.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='17' height='22' rx='2' fill='%230f766e'/%3E%3Crect x='10' y='8' width='17' height='22' rx='2' fill='%23fff' stroke='%230f766e' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
@@ -17,21 +17,21 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="17" height="22" rx="2" class="b1"/><rect x="10" y="8" width="17" height="22" rx="2" class="b2"/></svg>
       <h1>PDF Splitter</h1>
     </div>
-    <p class="privacy">Files stay in your browser. Each page image is sent once to read the name, then discarded. Nothing is saved.</p>
+    <p class="privacy">Everything happens in your browser. Files are never uploaded or saved.</p>
   </header>
 
   <main>
     <label id="drop" class="drop" tabindex="0">
       <input id="picker" type="file" accept="application/pdf,.pdf" multiple hidden>
       <span class="drop-title">Drop PDFs here</span>
-      <span class="drop-sub">or click to choose files. Each page becomes its own PDF, named after the person on it.</span>
+      <span class="drop-sub">or click to choose files. Each page becomes its own PDF.</span>
     </label>
 
     <section id="workspace" hidden>
       <div class="bar">
         <div class="progress-wrap">
           <div class="progress-text">
-            <span id="phase">Reading names</span>
+            <span id="phase">Opening PDFs</span>
             <span id="count" class="mono">0 / 0</span>
           </div>
           <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
@@ -46,22 +46,14 @@
           </button>
         </div>
       </div>
-      <p class="hint" id="hint">Check the names while they come in. Click a thumbnail to see the page; click a name to fix it.</p>
+      <p class="hint" id="hint">Files are named by page number. Type a name next to any page to use that instead.</p>
       <div id="groups"></div>
     </section>
   </main>
 
-  <dialog id="viewer">
-    <form method="dialog" class="viewer-head">
-      <span id="viewer-title" class="mono"></span>
-      <button class="btn ghost" aria-label="Close">Close</button>
-    </form>
-    <img id="viewer-img" alt="">
-  </dialog>
-
   <div id="toasts" aria-live="polite"></div>
 
-  <script src="/vendor/jszip.min.js"></script>
-  <script type="module" src="/app.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

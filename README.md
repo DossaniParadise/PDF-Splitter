@@ -6,10 +6,10 @@ Drop in one or more scanned PDFs (like stacks of signed member applications). Ea
 
 1. **Drop PDFs** onto the page (or click to choose). Many files at once is fine.
 2. Each page is rendered in the browser and sent to `/api/read-name`, which asks a vision model (through Vercel AI Gateway) to read the handwritten name on the "PRINT YOUR NAME" line.
-3. The list fills in as names come back, with a progress bar. Pages are marked **Ready**, **Please check** (model wasn't sure), or **No name found**. Click a thumbnail to see the page, click a name to fix it.
+3. The list fills in as names come back, with a progress bar. Pages are marked **Ready**, **Please check** (fairly sure), or **saved as NN** (unsure / no name / couldn't read). Click a thumbnail to see the page, click a name to fix it.
 4. **Download ZIP** builds one PDF per page in the browser (`Harold Beaver.pdf`, `Brian Marshall.pdf`, …) and zips them.
    - Same name twice → `Harold Beaver (2).pdf`
-   - No name → `Unknown - <source file> p<page>.pdf`
+   - Not read confidently → the page's number in the batch, e.g. `07.pdf` (hover the tag to see the model's guess)
 
 ## Nothing is stored
 
@@ -32,9 +32,7 @@ vercel.json         function timeout + headers
 1. Import this repo as a new Vercel project (Framework preset: **Other**, no build command).
 2. Deploy. On Vercel the function authenticates to AI Gateway automatically (OIDC), so no API key is needed.
 3. Optional environment variable:
-   - `NAME_MODEL` – AI Gateway model ID to use. Default `anthropic/claude-sonnet-5.5`. `anthropic/claude-haiku-5.5` is cheaper but less reliable on messy handwriting.
-
-Cost is roughly one small image request per page (about a third of a cent per page on the default model).
+   - `NAME_MODEL` – AI Gateway model ID to use. Default `subquadratic/subq-savant-1.4` (free tier). With AI Gateway credit, `anthropic/claude-sonnet-5.5` reads messy handwriting better (about $0.003 per page); no code change needed.
 
 ## Running locally
 
