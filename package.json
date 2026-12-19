@@ -1,0 +1,13 @@
+{
+  "name": "pdf-splitter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Split scanned multi-page PDFs into one PDF per page, named after the person on each page.",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "ai": "^7.1.15"
+  }
+}

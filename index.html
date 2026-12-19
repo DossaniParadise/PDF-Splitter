@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Splitter</title>
+  <meta name="description" content="Split scanned PDFs into one file per page, named after the person on each page.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='17' height='22' rx='2' fill='%230f766e'/%3E%3Crect x='10' y='8' width='17' height='22' rx='2' fill='%23fff' stroke='%230f766e' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="17" height="22" rx="2" class="b1"/><rect x="10" y="8" width="17" height="22" rx="2" class="b2"/></svg>
+      <h1>PDF Splitter</h1>
+    </div>
+    <p class="privacy">Files stay in your browser. Each page image is sent once to read the name, then discarded. Nothing is saved.</p>
+  </header>
+
+  <main>
+    <label id="drop" class="drop" tabindex="0">
+      <input id="picker" type="file" accept="application/pdf,.pdf" multiple hidden>
+      <span class="drop-title">Drop PDFs here</span>
+      <span class="drop-sub">or click to choose files. Each page becomes its own PDF, named after the person on it.</span>
+    </label>
+
+    <section id="workspace" hidden>
+      <div class="bar">
+        <div class="progress-wrap">
+          <div class="progress-text">
+            <span id="phase">Reading names</span>
+            <span id="count" class="mono">0 / 0</span>
+          </div>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="clear" class="btn ghost" type="button">Clear</button>
+          <button id="download" class="btn primary" type="button" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download ZIP
+          </button>
+        </div>
+      </div>
+      <p class="hint" id="hint">Check the names while they come in. Click a thumbnail to see the page; click a name to fix it.</p>
+      <div id="groups"></div>
+    </section>
+  </main>
+
+  <dialog id="viewer">
+    <form method="dialog" class="viewer-head">
+      <span id="viewer-title" class="mono"></span>
+      <button class="btn ghost" aria-label="Close">Close</button>
+    </form>
+    <img id="viewer-img" alt="">
+  </dialog>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="/vendor/jszip.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
